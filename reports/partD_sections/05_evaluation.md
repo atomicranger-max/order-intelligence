@@ -39,4 +39,15 @@ Component-wise failure table (trace each poor answer to the stage that failed):
 
 ### Human versus judge (8 answers)
 
-(PENDING: fill `human_accuracy_1_to_5` for the 8 answers in data/human_grading.json and rerun this script.)
+| question | my accuracy score | judge accuracy score |
+|---|---|---|
+| I never received the paneer roll I paid for, can I get  | 1 | 1 |
+| How long until my cancelled order's money comes back? | 5 | 5 |
+| The restaurant already started cooking and I cancelled, | 1 | 2 |
+| My food came 40 minutes later than promised, do I get a | 5 | 5 |
+| The delivery partner is not picking up calls | 1 | 1 |
+| I have two coupon codes, can both be applied to one ord | 5 | 5 |
+| Which form is used for ZF-330 disputes? | 5 | 5 |
+| Do Gold members pay delivery fee on a 250 rupee order f | 5 | 5 |
+
+Mean absolute difference = 0.125; share within one point = 100.00%.
