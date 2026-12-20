@@ -14,7 +14,7 @@ Every prediction request appends one JSON line (timestamp, model version, endpoi
 
 200 simulated requests through the test client: P50 = 4.50 ms, P95 = 5.45 ms, P99 = 9.11 ms. Counter: 200 predictions, 0 errors; gauge: 0.250.
 
-(One sentence in your own words: why the P99 matters more than the average - the slowest 1% of requests are what unlucky customers actually experience, and an average hides them.)
+The P99 matters more than the average because it is the latency that the slowest 1% of requests actually get, and an average hides those rare slow responses: here the average sits near the P50 of 4.5 ms while the P99 is about twice as long at 9.11 ms. In a service called at every order, those slow requests are the ones that customers and downstream systems notice and that break timeouts.
 
 
 ## 4. Drift detection
@@ -45,7 +45,7 @@ Reference = `data/train.csv`. Two-sample Kolmogorov-Smirnov test and PSI (10 ref
 | promo_used | 1 | 0.0080 | 0.9996 | 0.0000 | no drift |
 | weather (clear, rain, heavy_rain, missing) | 4 | nan | nan | 0.2326 | significant drift |
 
-Retraining rule (draft - rewrite in your own words): investigate when any model feature reaches PSI 0.1-0.2 and retrain when any model feature exceeds PSI 0.2 in two consecutive weekly checks, or when live precision-recall AUC falls below the model gate. A significant shift in a monitored non-model input (such as `prep_time_min`) triggers an investigation, not an automatic retrain.
+Retraining rule: I would run the KS and PSI checks every week and investigate a model feature as soon as its PSI reaches 0.1, and I would retrain when any model feature stays above 0.2 in two consecutive weekly checks or when the live precision-recall AUC falls below the model gate (twice the positive rate). A significant shift in a monitored input that the model does not use, such as `prep_time_min`, triggers an investigation but not an automatic retrain.
 
 ## 5. Responsible AI
 
@@ -65,7 +65,7 @@ Retraining rule (draft - rewrite in your own words): investigate when any model 
 | equal-opportunity difference (max - min TPR) | 0.1297 | - |
 | selection ratio (min / max selection rate) | 0.7383 | FLAGGED (< 0.80) |
 
-Each city has only about 31 test positives, so the true-positive rates are very noisy and differences of this size can arise by chance. (Interpret honestly in your own words, and propose one mitigation with its trade-off - for example per-city thresholds or calibration, which equalise selection at the price of a higher total business cost.)
+The selection ratio is 0.738, below the 0.80 line, so the check is flagged. Mumbai is flagged most often (selection rate 0.244, false-positive rate 0.218, precision 0.156) and Delhi least (0.180), and the true-positive rate ranges from 0.56 (Delhi and Pune) to 0.69 (Mumbai), an equal-opportunity gap of 0.13. I would not read this as proof of unfair treatment: each city has only 25 to 41 positives in the test set, so each true-positive rate rests on roughly 14 to 28 caught cancellations, and a gap of 0.13 is only a few orders. Real differences in risk between cities, such as distance or rider load, can also produce different selection rates without any bias in the model. It does mean Mumbai customers receive the most unnecessary confirmation messages. One mitigation is a separate threshold per city, chosen on training out-of-fold predictions to bring the selection rates closer together. The trade-off is that every city moves off its cost-optimal threshold, so total business cost rises, and each threshold would be estimated from only about 125 training positives, which makes it unstable.
 
 ### (ii) Privacy: classification of every column of every data file
 
@@ -126,4 +126,4 @@ Bands: the lower cut is the cost-optimal threshold from the Stage 2 sweep (0.55)
 | medium risk: proactive confirmation message | 0.55 to < 0.87 | 189.3813 | 31.7726 | 2364.1304 |
 | high risk: human support call | >= 0.87 | 16.3043 | 8.7793 | 112.8763 |
 
-Cost implication (draft - rewrite): the low band carries the missed-cancellation cost, so it must stay small and be monitored; the medium band is a cheap automated message; the high band is the only band that uses human time, so its size sets the staffing need.
+Cost implication: the low band is where the money is lost, because it contains about 25 of the roughly 66 cancellations per 1,000 orders and costs INR 3,010 of the INR 5,487 total, so its cancellation share has to be monitored over time. The medium band covers about 189 orders per 1,000 and only about 17% of them are cancelled, so it must stay an automatic and cheap confirmation message; its INR 2,364 is the cost of the false alarms. The high band is small (about 16 orders per 1,000) but about 54% of them are cancelled, which justifies a human call, and its size sets the staffing need: roughly 16 calls per 1,000 orders. The cost figures use INR 15 per unnecessary flag, so the real cost of a human call would be higher and the upper cut should be revisited once that cost is known.

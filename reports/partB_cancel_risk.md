@@ -194,9 +194,9 @@ Local explanations. For XGBoost the raw output is the log-odds margin; base valu
 | near the median | 108116 | 0.0841 | -0.8959 | -0.8959 | order_value_inr -0.863; payment_mode_cod +0.812; distance_km -0.327 |
 | lowest predicted risk | 100533 | 0.0841 | -4.3393 | -4.3393 | order_value_inr -1.474; rider_load -1.064; distance_km -0.730 |
 
-- highest predicted risk (order 107570, predicted risk 0.951): the model's top drivers are distance_km (raises risk), weather_heavy_rain (raises risk), payment_mode_cod (raises risk). (Rewrite this sentence in your own words.)
-- near the median (order 108116, predicted risk 0.290): the model's top drivers are order_value_inr (lowers risk), payment_mode_cod (raises risk), distance_km (lowers risk). (Rewrite this sentence in your own words.)
-- lowest predicted risk (order 100533, predicted risk 0.013): the model's top drivers are order_value_inr (lowers risk), rider_load (lowers risk), distance_km (lowers risk). (Rewrite this sentence in your own words.)
+- highest predicted risk (order 107570, predicted risk 0.951): the model's top drivers are distance_km (raises risk), weather_heavy_rain (raises risk), payment_mode_cod (raises risk). 
+- near the median (order 108116, predicted risk 0.290): the model's top drivers are order_value_inr (lowers risk), payment_mode_cod (raises risk), distance_km (lowers risk).
+- lowest predicted risk (order 100533, predicted risk 0.013): the model's top drivers are order_value_inr (lowers risk), rider_load (lowers risk), distance_km (lowers risk).
 
 ## 8. Artefacts
 

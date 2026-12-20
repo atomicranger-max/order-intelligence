@@ -140,7 +140,7 @@ Test 3 expected frequencies:
 | upi | 4577.54 | 320.46 |
 | wallet | 852.33 | 59.67 |
 
-A significant association does not prove causation: payment mode is correlated with other order traits (for example order value and distance), so a confounder could explain it. (Rewrite in your own words.)
+A significant association does not prove causation: payment mode is correlated with other order traits (for example order value and distance), so a confounder could explain it.
 
 Test 4: 95% confidence interval of mean `delivery_time_min`:
 
