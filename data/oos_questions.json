@@ -1,0 +1,34 @@
+[
+ {
+  "question": "Do you deliver to London?",
+  "type": "near-domain"
+ },
+ {
+  "question": "Can I order groceries and vegetables from the app?",
+  "type": "near-domain"
+ },
+ {
+  "question": "How do I become a delivery rider for your company?",
+  "type": "near-domain"
+ },
+ {
+  "question": "What is the calorie count of a paneer roll?",
+  "type": "near-domain"
+ },
+ {
+  "question": "Do you offer a student discount on orders?",
+  "type": "near-domain"
+ },
+ {
+  "question": "What is the capital of France?",
+  "type": "far-domain"
+ },
+ {
+  "question": "Who won the cricket world cup in 2011?",
+  "type": "far-domain"
+ },
+ {
+  "question": "How do I fix a flat bicycle tyre?",
+  "type": "far-domain"
+ }
+]
