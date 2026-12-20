@@ -1,13 +1,16 @@
 """Part B Stage 3: neural-network challenger for the cancellation task.
 Run: PYTHONPATH=. python scripts/partB_neural.py
 """
-import json
+
 import os
+os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
+os.environ["OMP_NUM_THREADS"] = "1"
+import torch 
+import json
 
 import joblib
 import numpy as np
 import pandas as pd
-import torch
 from sklearn.metrics import average_precision_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
 from torch import nn
